@@ -1,0 +1,25 @@
+import { createBrowserRouter } from 'react-router-dom'
+import Layout from '../layout/Layout.jsx'
+import ComingSoonPage from '../pages/ComingSoonPage.jsx'
+import HomePage from '../pages/HomePage.jsx'
+import NotFoundPage from '../pages/NotFoundPage.jsx'
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'menu', element: <ComingSoonPage title="Menü" /> },
+      { path: 'hakkimizda', element: <ComingSoonPage title="Hakkımızda" /> },
+      { path: 'galeri', element: <ComingSoonPage title="Galeri" /> },
+      { path: 'iletisim', element: <ComingSoonPage title="İletişim" /> },
+      { path: 'rezervasyon', element: <ComingSoonPage title="Rezervasyon" /> },
+      { path: 'about', element: <ComingSoonPage title="Hakkımızda" /> },
+      { path: 'contact', element: <ComingSoonPage title="İletişim" /> },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+])
+
+export default router
