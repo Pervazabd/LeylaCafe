@@ -3,6 +3,7 @@ import Layout from '../layout/Layout.jsx'
 import ComingSoonPage from '../pages/ComingSoonPage.jsx'
 import HomePage from '../pages/HomePage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
+import { Navigate } from 'react-router-dom'
 
 const router = createBrowserRouter([
   {
@@ -10,7 +11,7 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: 'menu', element: <ComingSoonPage title="Menü" /> },
+      { path: 'menu', element: <Navigate to="/#menu" replace /> },
       { path: 'hakkimizda', element: <ComingSoonPage title="Hakkımızda" /> },
       { path: 'galeri', element: <ComingSoonPage title="Galeri" /> },
       { path: 'iletisim', element: <ComingSoonPage title="İletişim" /> },

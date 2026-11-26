@@ -17,7 +17,7 @@ import { Link, useLocation } from 'react-router-dom'
 import cafeLeylaLogo from '../assets/cafeLeyla-logo.png'
 const navigation = [
   { label: 'Ana Sayfa', to: '/', icon: Home },
-  { label: 'Menü', to: '/menu', icon: BookOpen },
+  { label: 'Menü', to: '/#menu', icon: BookOpen },
   { label: 'Hakkımızda', to: '/hakkimizda', icon: Info },
   { label: 'Galeri', to: '/galeri', icon: Images },
   { label: 'İletişim', to: '/iletisim', icon: Phone },

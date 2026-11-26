@@ -15,7 +15,7 @@ const panels = [
         buttonText: "Menüyü Keşfet",
         image: burgerWallpaperImage,
         hoverImage: burgerWallpaperImage,
-        path: "/menu",
+        path: "/#menu",
     },
     {
         id: "reservation",
