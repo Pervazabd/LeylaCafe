@@ -8,7 +8,7 @@ const cafeInfo = {
     instagram: "",
     address: "Bilecik, Türkiye",
     mapLink: "",
-    workingHours: "09:00 – 23:00",
+    workingHours: "09:00 – 00:00",
 };
 
 function Icon({ name, className = "h-5 w-5" }) {
@@ -100,9 +100,10 @@ function Footer() {
 
     const links = [
         { name: "Ana Sayfa", path: "/" },
-        { name: "Menümüz", path: "/menu" },
-        { name: "Rezervasyon", path: "/reservation" },
-        { name: "İletişim", path: "/contact" },
+        { name: "Menümüz", path: "/#menu" },
+        { name: "Hakkımızda", path: "/hakkimizda" },
+        { name: "Rezervasyon", path: "/rezervasyon" },
+        { name: "İletişim", path: "/iletisim" },
     ];
 
     return (
@@ -305,7 +306,7 @@ function Footer() {
 
                         {/* Reservation link */}
                         <Link
-                            to="/reservation"
+                            to="/rezervasyon"
                             className="group mt-6 inline-flex items-center gap-4 border-b border-[#b58b60]/40 pb-2.5 text-xs font-medium tracking-wide text-[#d1ae85] transition-colors duration-300 hover:border-[#f5e6d3] hover:text-[#f5e6d3]"
                         >
                             Masanızı Ayırtın
@@ -332,9 +333,7 @@ function Footer() {
                     </p>
 
                     <div className="group flex items-center gap-2">
-                        <span className="text-[11px] tracking-wide text-[#a18e7e]">
-                            Sevgiyle hazırlandı.
-                        </span>
+
 
                         <Icon
                             name="heart"

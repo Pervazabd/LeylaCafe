@@ -1,4 +1,20 @@
 
+import breakfastImage from "../assets/menu/breakfast.jpg";
+import burgerImage from "../assets/burger.avif";
+import pastaImage from "../assets/menu/pasta.jpg";
+import pizzaImage from "../assets/menu/pizza.jpg";
+import saladImage from "../assets/menu/salad.jpg";
+import friesImage from "../assets/menu/fries.jpg";
+import cappuccinoImage from "../assets/menu/cappuccino.jpg";
+import icedLatteImage from "../assets/menu/iced-latte.jpg";
+import teaImage from "../assets/menu/tea.jpg";
+import lemonadeImage from "../assets/menu/lemonade.jpg";
+import milkshakeImage from "../assets/menu/milkshake.jpg";
+import cheesecakeImage from "../assets/menu/cheesecake.jpg";
+import waffleImage from "../assets/menu/waffle.jpg";
+import cakeImage from "../assets/menu/cake.jpg";
+import souffleImage from "../assets/menu/souffle.jpg";
+
 export const categories = [
     {
         id: "food",
@@ -51,7 +67,7 @@ export const menuItems = [
         description:
             "Peynir çeşitleri, zeytin, yumurta, reçel ve taze ekmek.",
         price: 450,
-        image: "/images/menu/breakfast.webp",
+        image: breakfastImage,
         featured: true,
     },
     {
@@ -62,7 +78,7 @@ export const menuItems = [
         description:
             "Dana köfte, cheddar peyniri, özel sos ve çıtır patates.",
         price: 320,
-        image: "/images/menu/burger.webp",
+        image: burgerImage,
         featured: true,
     },
     {
@@ -73,7 +89,7 @@ export const menuItems = [
         description:
             "Kremalı sos, mantar ve parmesan peyniri.",
         price: 280,
-        image: "/images/menu/pasta.webp",
+        image: pastaImage,
         featured: false,
     },
     {
@@ -84,7 +100,7 @@ export const menuItems = [
         description:
             "Mozzarella, domates sosu ve taze fesleğen.",
         price: 290,
-        image: "/images/menu/pizza.webp",
+        image: pizzaImage,
         featured: false,
     },
     {
@@ -95,7 +111,7 @@ export const menuItems = [
         description:
             "Taze yeşillikler, ızgara tavuk ve Sezar sos.",
         price: 240,
-        image: "/images/menu/salad.webp",
+        image: saladImage,
         featured: false,
     },
     {
@@ -106,7 +122,7 @@ export const menuItems = [
         description:
             "Özel baharatlarla hazırlanan çıtır patates.",
         price: 140,
-        image: "/images/menu/fries.webp",
+        image: friesImage,
         featured: false,
     },
     {
@@ -117,7 +133,7 @@ export const menuItems = [
         description:
             "Espresso, sıcak süt ve kadifemsi süt köpüğü.",
         price: 120,
-        image: "/images/menu/cappuccino.webp",
+        image: cappuccinoImage,
         featured: true,
     },
     {
@@ -127,7 +143,7 @@ export const menuItems = [
         subcategory: "Soğuk Kahveler",
         description: "Espresso, soğuk süt ve buz.",
         price: 145,
-        image: "/images/menu/iced-latte.webp",
+        image: icedLatteImage,
         featured: false,
     },
     {
@@ -137,7 +153,7 @@ export const menuItems = [
         subcategory: "Çaylar",
         description: "Taze demlenmiş geleneksel Türk çayı.",
         price: 45,
-        image: "/images/menu/tea.webp",
+        image: teaImage,
         featured: false,
     },
     {
@@ -147,7 +163,7 @@ export const menuItems = [
         subcategory: "Limonatalar",
         description: "Taze limon ve nane ile hazırlanır.",
         price: 135,
-        image: "/images/menu/lemonade.webp",
+        image: lemonadeImage,
         featured: true,
     },
     {
@@ -157,7 +173,7 @@ export const menuItems = [
         subcategory: "Milkshake",
         description: "Çikolata, süt ve dondurma.",
         price: 165,
-        image: "/images/menu/milkshake.webp",
+        image: milkshakeImage,
         featured: false,
     },
     {
@@ -168,7 +184,7 @@ export const menuItems = [
         description:
             "Yumuşak dokusu ve özel çikolata sosuyla.",
         price: 190,
-        image: "/images/menu/cheesecake.webp",
+        image: cheesecakeImage,
         featured: true,
     },
     {
@@ -178,7 +194,7 @@ export const menuItems = [
         subcategory: "Waffle",
         description: "Taze meyveler ve özel çikolata sosu.",
         price: 210,
-        image: "/images/menu/waffle.webp",
+        image: waffleImage,
         featured: false,
     },
     {
@@ -188,7 +204,7 @@ export const menuItems = [
         subcategory: "Pastalar",
         description: "Yoğun çikolata ve yumuşak kek.",
         price: 175,
-        image: "/images/menu/cake.webp",
+        image: cakeImage,
         featured: false,
     },
     {
@@ -198,7 +214,7 @@ export const menuItems = [
         subcategory: "Sufle",
         description: "Sıcak ve akışkan çikolata lezzeti.",
         price: 195,
-        image: "/images/menu/souffle.webp",
+        image: souffleImage,
         featured: true,
     },
 ];
