@@ -1,15 +1,6 @@
 
 import { Link } from "react-router-dom";
-
-const cafeInfo = {
-    name: "Café Leyla",
-    phone: "+90 (5XX) XXX XX XX",
-    phoneLink: "",
-    instagram: "",
-    address: "Bilecik, Türkiye",
-    mapLink: "",
-    workingHours: "09:00 – 00:00",
-};
+import { cafeInfo } from "../data/cafeInfo.js";
 
 function Icon({ name, className = "h-5 w-5" }) {
     return (
@@ -123,10 +114,10 @@ function Footer() {
             <div className="relative mx-auto max-w-[1320px] px-6 md:px-10">
 
                 {/* Main footer */}
-                <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.1fr_1fr] lg:gap-12 lg:py-16">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.1fr_1fr] lg:gap-12 lg:py-16">
 
                     {/* Brand */}
-                    <div>
+                    <div className="col-span-2 sm:col-span-1">
                         <Link
                             to="/"
                             className="inline-block transition-opacity duration-300 hover:opacity-75"
@@ -170,7 +161,7 @@ function Footer() {
                             />
 
                             <SocialLink
-                                href={cafeInfo.mapLink}
+                                href={cafeInfo.mapsUrl}
                                 icon="location"
                                 label="Konum"
                             />
@@ -207,7 +198,7 @@ function Footer() {
                     </div>
 
                     {/* Contact details */}
-                    <div>
+                    <div className="min-w-0">
                         <h3 className="mb-6 text-[11px] font-semibold tracking-[0.23em] text-[#d1ae85]">
                             İLETİŞİM
                         </h3>
@@ -223,7 +214,7 @@ function Footer() {
                                 {cafeInfo.phoneLink ? (
                                     <a
                                         href={cafeInfo.phoneLink}
-                                        className="text-sm text-[#bca99a] transition-colors hover:text-[#f5e6d3]"
+                                        className="break-words text-sm text-[#bca99a] transition-colors hover:text-[#f5e6d3]"
                                     >
                                         {cafeInfo.phone}
                                     </a>
@@ -247,7 +238,7 @@ function Footer() {
                                         rel="noopener noreferrer"
                                         className="text-sm text-[#bca99a] transition-colors hover:text-[#f5e6d3]"
                                     >
-                                        Instagram
+                                        {cafeInfo.instagramHandle}
                                     </a>
                                 ) : (
                                     <span className="text-sm text-[#bca99a]">
@@ -262,9 +253,9 @@ function Footer() {
                                     className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#b58b60]"
                                 />
 
-                                {cafeInfo.mapLink ? (
+                                {cafeInfo.mapsUrl ? (
                                     <a
-                                        href={cafeInfo.mapLink}
+                                        href={cafeInfo.mapsUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="text-sm leading-6 text-[#bca99a] transition-colors hover:text-[#f5e6d3]"
@@ -282,7 +273,7 @@ function Footer() {
                     </div>
 
                     {/* Working hours */}
-                    <div>
+                    <div className="col-span-2 sm:col-span-1">
                         <h3 className="mb-6 text-[11px] font-semibold tracking-[0.23em] text-[#d1ae85]">
                             ÇALIŞMA SAATLERİ
                         </h3>
@@ -295,7 +286,7 @@ function Footer() {
 
                             <div>
                                 <p className="text-sm text-[#bca99a]">
-                                    Pazartesi – Pazar
+                                    {cafeInfo.days}
                                 </p>
 
                                 <p className="mt-2 text-lg font-light tracking-wide text-[#f5e6d3]">
@@ -332,14 +323,19 @@ function Footer() {
                         © {year} Café Leyla. Tüm hakları saklıdır.
                     </p>
 
-                    <div className="group flex items-center gap-2">
-
-
+                    <button
+                        type="button"
+                        onClick={() =>
+                            window.scrollTo({ top: 0, behavior: "smooth" })
+                        }
+                        className="group flex cursor-pointer items-center gap-2 text-[11px] tracking-wide text-[#a18e7e] transition-colors hover:text-[#f5e6d3]"
+                    >
+                        Yukarı çık
                         <Icon
-                            name="heart"
-                            className="h-3.5 w-3.5 text-[#b58b60] transition-transform duration-300 group-hover:scale-125 motion-reduce:transition-none"
+                            name="arrow"
+                            className="h-3.5 w-3.5 -rotate-45 text-[#b58b60] transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none"
                         />
-                    </div>
+                    </button>
 
                 </div>
             </div>

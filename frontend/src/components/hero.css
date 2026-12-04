@@ -1,8 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap");
 
 .cafe-hero {
     --hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    min-height: calc(100svh - 150px);
+    min-height: max(520px, calc(100svh - var(--header-h, 100px) - 44px));
 }
 
 .hero-title {
@@ -295,12 +294,17 @@
         min-height: auto;
     }
 
+    /* Telefonda iki panel ekranı birlikte doldursun */
     .hero-panel,
     .hero-panel[data-active="true"],
     .hero-panel[data-inactive="true"] {
         flex: none;
         width: 100%;
-        min-height: 460px;
+        min-height: max(300px, calc((100svh - var(--header-h, 72px)) / 2));
+    }
+
+    .hero-panel[data-panel="menu"] .hero-image {
+        object-position: 30% 50%;
     }
 
     .hero-panel[data-inactive="true"] .hero-image {
@@ -339,11 +343,9 @@
 }
 
 
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
 
 :root {
     --menu-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --menu-sticky-offset: 0px;
 }
 
 /* =========================
@@ -381,7 +383,14 @@
 ========================= */
 
 .menu-sticky {
-    top: var(--menu-sticky-offset);
+    /* Navbar'ın hemen altına yapışır */
+    top: calc(var(--header-h, 88px) - 1px);
+    transition: top 500ms ease;
+}
+
+/* Ürün listesine kaydırırken sticky kategori çubuğunun altında kalmasın */
+.menu-results {
+    scroll-margin-top: calc(var(--header-h, 88px) + var(--menu-bar-h, 0px) + 12px);
 }
 
 /* =========================
@@ -546,7 +555,6 @@
     }
 }
 
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
 
 .about-page {
     --about-ease: cubic-bezier(0.22, 1, 0.36, 1);

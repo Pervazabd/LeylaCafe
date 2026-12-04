@@ -1,4 +1,5 @@
 
+import { useEffect, useRef } from "react";
 import { categories } from "../data/product.js";
 
 function CategoryIcon({ type }) {
@@ -45,30 +46,51 @@ function CategoryIcon({ type }) {
 function MenuCategories({
     activeCategory,
     activeSubcategory,
-    search,
     onCategoryChange,
     onSubcategoryChange,
-    onSearchChange,
 }) {
+    const barRef = useRef(null);
+
     const activeIndex = categories.findIndex(
         (category) => category.id === activeCategory
     );
 
     const currentCategory = categories[activeIndex];
 
-    return (
-        <div className="menu-sticky sticky z-30 border-y border-[#e8ded1] bg-[#f5f2eb]/95 backdrop-blur-xl">
+    // Çubuğun yüksekliğini CSS değişkenine yaz (ürünlere kaydırma için)
+    useEffect(() => {
+        const bar = barRef.current;
+        if (!bar) return;
 
-            <div className="mx-auto max-w-[1320px] px-4 py-4 md:px-8">
+        const update = () =>
+            document.documentElement.style.setProperty(
+                "--menu-bar-h",
+                `${bar.offsetHeight}px`
+            );
+
+        update();
+        const observer = new ResizeObserver(update);
+        observer.observe(bar);
+
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <div
+            ref={barRef}
+            className="menu-sticky sticky z-30 border-y border-[#e8ded1] bg-[#f5f2eb]/95 backdrop-blur-xl"
+        >
+
+            <div className="mx-auto max-w-[1320px] px-4 py-3 md:px-8 md:py-4">
 
                 {/* Main categories */}
-                <div className="relative mx-auto grid max-w-[740px] grid-cols-3 rounded-2xl border border-[#e4d8ca] bg-[#ede6db] p-1.5">
+                <div className="relative mx-auto grid max-w-[740px] grid-cols-3 rounded-2xl border border-[#e4d8ca] bg-[#ede6db] p-1 md:p-1.5">
 
                     {/* Animated active background */}
                     <div
-                        className="menu-category-indicator pointer-events-none absolute bottom-1.5 left-1.5 top-1.5 rounded-xl bg-[#65432e] shadow-lg"
+                        className="menu-category-indicator pointer-events-none absolute bottom-1 left-1 top-1 rounded-xl bg-[#65432e] shadow-lg md:bottom-1.5 md:left-1.5 md:top-1.5"
                         style={{
-                            width: "calc((100% - 12px) / 3)",
+                            width: "calc((100% - 8px) / 3)",
                             transform: `translateX(${activeIndex * 100}%)`,
                         }}
                     />
@@ -79,74 +101,43 @@ function MenuCategories({
                             type="button"
                             aria-pressed={activeCategory === category.id}
                             onClick={() => onCategoryChange(category.id)}
-                            className={`relative z-10 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl px-2 py-3 transition-colors duration-300 md:flex-row md:gap-3 md:py-4 ${activeCategory === category.id
+                            className={`relative z-10 flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-1.5 py-2 transition-colors duration-300 sm:gap-2.5 md:py-4 ${activeCategory === category.id
                                     ? "text-[#fff8ed]"
                                     : "text-[#795f4b] hover:text-[#35241c]"
                                 }`}
                         >
-                            <CategoryIcon type={category.id} />
+                            <span className="hidden min-[380px]:block [&>svg]:h-5 [&>svg]:w-5 md:[&>svg]:h-6 md:[&>svg]:w-6">
+                                <CategoryIcon type={category.id} />
+                            </span>
 
-                            <span className="text-[11px] font-semibold md:text-sm">
+                            <span className="text-xs font-semibold md:text-sm">
                                 {category.name}
                             </span>
                         </button>
                     ))}
                 </div>
 
-                {/* Subcategories and Search */}
-                <div className="mt-5 flex flex-col items-stretch justify-between gap-4 lg:flex-row lg:items-center">
-
-                    <div
-                        key={activeCategory}
-                        className="menu-subcategory-enter menu-hide-scrollbar flex min-w-0 items-center gap-2 overflow-x-auto pb-1"
-                    >
-                        {currentCategory.subcategories.map((subcategory) => (
-                            <button
-                                key={subcategory}
-                                type="button"
-                                aria-pressed={activeSubcategory === subcategory}
-                                onClick={() =>
-                                    onSubcategoryChange(subcategory)
-                                }
-                                className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-4 py-2.5 text-xs font-medium transition-all duration-300 ${activeSubcategory === subcategory
-                                        ? "border-[#65432e] bg-[#65432e] text-white"
-                                        : "border-[#dfd3c4] text-[#795f4b] hover:border-[#b58b60] hover:bg-[#ede3d6]"
-                                    }`}
-                            >
-                                {subcategory}
-                            </button>
-                        ))}
-                    </div>
-
-                    {/* Search input */}
-                    <div className="relative w-full shrink-0 lg:w-[240px]">
-
-                        <svg
-                            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#a38b76]"
-                            width="18"
-                            height="18"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                            aria-hidden="true"
-                        >
-                            <circle cx="11" cy="11" r="7" />
-                            <path d="m16 16 5 5" />
-                        </svg>
-
-                        <input
-                            type="search"
-                            aria-label="Menüde ara"
-                            value={search}
-                            onChange={(event) =>
-                                onSearchChange(event.target.value)
+                {/* Subcategories */}
+                <div
+                    key={activeCategory}
+                    className="menu-subcategory-enter menu-hide-scrollbar -mx-4 mt-3 flex min-w-0 snap-x items-center gap-2 overflow-x-auto scroll-px-4 px-4 md:mx-0 md:mt-4 md:justify-center md:px-0"
+                >
+                    {currentCategory.subcategories.map((subcategory) => (
+                        <button
+                            key={subcategory}
+                            type="button"
+                            aria-pressed={activeSubcategory === subcategory}
+                            onClick={() =>
+                                onSubcategoryChange(subcategory)
                             }
-                            placeholder="Menüde ara..."
-                            className="w-full rounded-xl border border-[#e0d5c7] bg-[#fffcf7] py-3 pl-11 pr-4 text-sm text-[#35241c] outline-none transition-all placeholder:text-[#a38b76] focus:border-[#b58b60] focus:ring-2 focus:ring-[#b58b60]/10"
-                        />
-                    </div>
-
+                            className={`shrink-0 cursor-pointer snap-start whitespace-nowrap rounded-full border px-4 py-2 text-xs font-medium transition-all duration-300 md:py-2.5 ${activeSubcategory === subcategory
+                                    ? "border-[#65432e] bg-[#65432e] text-white"
+                                    : "border-[#dfd3c4] text-[#795f4b] hover:border-[#b58b60] hover:bg-[#ede3d6]"
+                                }`}
+                        >
+                            {subcategory}
+                        </button>
+                    ))}
                 </div>
             </div>
         </div>

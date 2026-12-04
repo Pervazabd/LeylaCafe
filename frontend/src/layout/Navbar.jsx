@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -6,7 +6,6 @@ import {
   CalendarDays,
   Clock3,
   Home,
-  Images,
   Info,
   MapPin,
   Menu,
@@ -15,6 +14,8 @@ import {
 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import cafeLeylaLogo from '../assets/cafeLeyla-logo.png'
+import { cafeInfo } from '../data/cafeInfo.js'
+
 const navigation = [
   { label: 'Ana Sayfa', to: '/', icon: Home },
   { label: 'Menü', to: '/#menu', icon: BookOpen },
@@ -45,16 +46,68 @@ function InstagramIcon({ size = 18 }) {
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [isMenuInView, setIsMenuInView] = useState(false)
   const { pathname } = useLocation()
+  const headerRef = useRef(null)
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 30)
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 30)
+
+      // Ana sayfada menü bölümü görünüyorsa "Menü" linkini aktif göster
+      const menuSection = document.getElementById('menu')
+      const headerHeight = headerRef.current?.offsetHeight ?? 0
+      setIsMenuInView(
+        Boolean(menuSection) &&
+        menuSection.getBoundingClientRect().top <= headerHeight + 120
+      )
+    }
 
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
 
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [pathname])
+
+  // Navbar yüksekliğini CSS değişkenine yaz (sticky menü ve kaydırma için)
+  useEffect(() => {
+    const header = headerRef.current
+    if (!header) return
+
+    const update = () =>
+      document.documentElement.style.setProperty(
+        '--header-h',
+        `${header.offsetHeight}px`
+      )
+
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(header)
+
+    return () => observer.disconnect()
   }, [])
+
+  // Mobil menü açıkken sayfa kaymasın; geniş ekrana geçince menüyü kapat
+  useEffect(() => {
+    document.body.classList.toggle('menu-open', isMenuOpen)
+
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const handleChange = (event) => {
+      if (event.matches) setIsMenuOpen(false)
+    }
+    desktop.addEventListener('change', handleChange)
+
+    return () => {
+      document.body.classList.remove('menu-open')
+      desktop.removeEventListener('change', handleChange)
+    }
+  }, [isMenuOpen])
+
+  const isActive = (to) => {
+    if (to === '/#menu') return pathname === '/' && isMenuInView
+    if (to === '/') return pathname === '/' && !isMenuInView
+    return pathname === to
+  }
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -69,6 +122,7 @@ function Navbar() {
 
   return (
     <header
+      ref={headerRef}
       className={`sticky top-0 z-50 w-full transition-all duration-500 ${isScrolled ? 'shadow-[0_8px_35px_rgba(61,40,25,0.09)]' : ''
         }`}
     >
@@ -79,7 +133,7 @@ function Navbar() {
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-8 py-2.5 text-[11px] tracking-wide lg:px-12">
           <div className="flex items-center gap-2">
             <Clock3 size={14} strokeWidth={1.6} />
-            <span>Her gün 09:00 – 23:00</span>
+            <span>Her gün {cafeInfo.workingHours}</span>
           </div>
 
           <span className="hidden font-light tracking-[0.2em] lg:block">
@@ -97,7 +151,7 @@ function Navbar() {
             </Link>
 
             <a
-              href="https://www.instagram.com/leylacafe11/"
+              href={cafeInfo.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -111,7 +165,7 @@ function Navbar() {
 
       <div className="relative z-50 border-b border-[#E9DFD2] bg-[#FFFCF7]/95 backdrop-blur-xl">
         <div
-          className={`mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-5 transition-all duration-500 sm:px-8 lg:px-12 ${isScrolled ? 'h-[76px]' : 'h-[88px] lg:h-[100px]'
+          className={`mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-5 transition-all duration-500 sm:px-8 lg:px-12 ${isScrolled ? 'h-[64px] sm:h-[76px]' : 'h-[72px] sm:h-[88px] lg:h-[100px]'
             }`}
         >
           <Link
@@ -123,7 +177,7 @@ function Navbar() {
             <img
               src={cafeLeylaLogo}
               alt="Café Leyla — Bilecik / Merkez"
-              className="h-[68px] w-[136px] object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-[76px] sm:w-[152px] lg:h-[84px] lg:w-[168px]"
+              className="h-[56px] w-[112px] object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-[76px] sm:w-[152px] lg:h-[84px] lg:w-[168px]"
             />
           </Link>
 
@@ -132,21 +186,21 @@ function Navbar() {
             className="hidden items-center gap-6 lg:flex xl:gap-9"
           >
             {navigation.map((item) => {
-              const isActive = pathname === item.to
+              const active = isActive(item.to)
 
               return (
                 <Link
                   key={item.to}
                   to={item.to}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`group relative whitespace-nowrap py-3 text-[13px] font-medium transition-colors duration-300 ${isActive
+                  aria-current={active ? 'page' : undefined}
+                  className={`group relative whitespace-nowrap py-3 text-[13px] font-medium transition-colors duration-300 ${active
                     ? 'text-[#A67B55]'
                     : 'text-[#59483B] hover:text-[#A67B55]'
                     }`}
                 >
                   {item.label}
                   <span
-                    className={`absolute bottom-1 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-[#A67B55] transition-all duration-300 ${isActive ? 'w-5' : 'w-0 group-hover:w-full'
+                    className={`absolute bottom-1 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-[#A67B55] transition-all duration-300 ${active ? 'w-5' : 'w-0 group-hover:w-full'
                       }`}
                   />
                 </Link>
@@ -173,7 +227,7 @@ function Navbar() {
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
               onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
-              className="relative flex h-12 w-12 items-center justify-center rounded-xl border border-[#E6D8C8] bg-[#F7EFE4] text-[#684631] transition-all duration-300 hover:bg-[#EDE0CF] active:scale-95 lg:hidden"
+              className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-[#E6D8C8] sm:h-12 sm:w-12 bg-[#F7EFE4] text-[#684631] transition-all duration-300 hover:bg-[#EDE0CF] active:scale-95 lg:hidden"
             >
               <Menu
                 size={23}
@@ -203,7 +257,7 @@ function Navbar() {
             : 'pointer-events-none invisible -translate-y-4 opacity-0'
             }`}
         >
-          <div className="max-h-[75dvh] overflow-y-auto px-5 pb-7 pt-3 sm:px-8">
+          <div className="max-h-[calc(100dvh-var(--header-h))] overflow-y-auto overscroll-contain px-5 pb-7 pt-3 sm:px-8">
             <div className="mb-3 flex items-center gap-3 px-3">
               <span className="text-[10px] font-semibold tracking-[0.25em] text-[#A67B55]">
                 KEŞFEDİN
@@ -217,13 +271,13 @@ function Navbar() {
             >
               {navigation.map((item, index) => {
                 const Icon = item.icon
-                const isActive = pathname === item.to
+                const active = isActive(item.to)
 
                 return (
                   <Link
                     key={item.to}
                     to={item.to}
-                    aria-current={isActive ? 'page' : undefined}
+                    aria-current={active ? 'page' : undefined}
                     onClick={closeMenu}
                     style={{
                       transitionDelay: isMenuOpen ? `${index * 65}ms` : '0ms',
@@ -231,7 +285,7 @@ function Navbar() {
                     className={`group flex items-center gap-3.5 rounded-xl px-4 py-3.5 transition-all duration-300 ${isMenuOpen
                       ? 'translate-x-0 opacity-100'
                       : '-translate-x-6 opacity-0'
-                      } ${isActive
+                      } ${active
                         ? 'bg-[#EFE2D2] text-[#684631]'
                         : 'text-[#59483B] hover:bg-[#F5EDE2]'
                       }`}
@@ -268,11 +322,11 @@ function Navbar() {
             <div className="mt-6 flex items-center justify-between border-t border-[#E9DFD2] pt-5">
               <div className="flex items-center gap-2 text-xs text-[#9C795B]">
                 <Clock3 size={16} />
-                09:00 – 23:00
+                {cafeInfo.workingHours}
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href="https://www.instagram.com/"
+                  href={cafeInfo.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"

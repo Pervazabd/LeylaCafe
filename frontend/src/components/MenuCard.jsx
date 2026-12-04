@@ -16,7 +16,7 @@ function MenuCard({ product, index, onSelect }) {
             >
 
                 {/* Product image */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#e8ded1]">
+                <div className="relative aspect-[16/10] w-full sm:aspect-[4/3] overflow-hidden bg-[#e8ded1]">
 
                     <img
                         src={product.image}

@@ -1,26 +1,12 @@
-import { useEffect } from "react"
-import { useLocation } from "react-router-dom"
 import HeroSection from "../components/HeroSection.jsx"
 import MenuPage from "./MenuPage.jsx"
 
+// "#menu" bölümüne kaydırma Layout.jsx içindeki useScrollManager ile yapılır.
 function HomePage() {
-  const { hash } = useLocation()
-
-  useEffect(() => {
-    if (hash === "#menu") {
-      window.requestAnimationFrame(() => {
-        document.getElementById("menu")?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        })
-      })
-    }
-  }, [hash])
-
   return (
     <>
       <HeroSection />
-      <section id="menu" className="scroll-mt-24">
+      <section id="menu">
         <MenuPage />
       </section>
     </>

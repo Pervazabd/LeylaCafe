@@ -82,7 +82,7 @@ function HeroPanel({
                 aria-hidden="true"
                 className="
           hero-frame pointer-events-none
-          absolute inset-5 border
+          absolute inset-4 border sm:inset-5
           border-white/20 md:inset-8
         "
             />
@@ -90,7 +90,7 @@ function HeroPanel({
             {/* Top number */}
             <div
                 className="
-          hero-enter absolute left-10 top-10
+          hero-enter absolute left-8 top-8
           flex items-center gap-4
           md:left-14 md:top-14
         "
@@ -112,7 +112,7 @@ function HeroPanel({
             <div
                 className="
           hero-content relative z-10
-          px-10 pb-14 pt-24
+          px-8 pb-10 pt-20 sm:px-10 sm:pb-14 sm:pt-24
           md:px-14 md:pb-20
           lg:px-20 lg:pb-24
         "
@@ -143,7 +143,7 @@ function HeroPanel({
                     <h2
                         className="
               hero-title mb-5
-              text-[48px] font-normal
+              text-[42px] font-normal sm:text-[48px]
               leading-[1.05]
               tracking-[-0.035em]
               text-[#fff8ed]
@@ -161,7 +161,7 @@ function HeroPanel({
                 >
                     <p
                         className="
-              mb-8 max-w-[350px]
+              mb-6 max-w-[350px] sm:mb-8
               text-sm font-light leading-relaxed
               text-[#f5e9dc]/75 md:text-base
             "

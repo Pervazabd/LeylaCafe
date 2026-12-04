@@ -7,10 +7,10 @@ import coffeeBar from "../assets/about/coffee-bar.jpg";
 import cafeTable from "../assets/about/cafe-table.jpg";
 import cafeLogo from "../assets/cafeLeyla-logo.png";
 
+import { cafeInfo } from "../data/cafeInfo.js";
 import "../components/hero.css";
 
-const mapsUrl =
-    "https://maps.google.com/?q=Café+Leyla+Bilecik";
+const mapsUrl = cafeInfo.mapsUrl;
 
 const values = [
     {
@@ -260,13 +260,13 @@ function AboutPage() {
 
                     <div className="about-map-opening relative">
 
-                        <div className="absolute -right-3 -top-3 h-24 w-24 border-r border-t border-[#b9aa90]" />
+                        <div className="absolute -right-2 -top-2 hidden h-24 w-24 border-r border-t border-[#b9aa90] sm:block md:-right-3 md:-top-3" />
 
-                        <div className="relative h-[330px] overflow-hidden rounded-[4px] border border-[#ded9ce] bg-[#e8e5dc] md:h-[420px]">
+                        <div className="relative h-[280px] overflow-hidden rounded-[4px] sm:h-[330px] border border-[#ded9ce] bg-[#e8e5dc] md:h-[420px]">
 
                             <iframe
                                 title="Café Leyla Google Maps konumu"
-                                src="https://maps.google.com/maps?q=Caf%C3%A9%20Leyla%20Bilecik&z=15&output=embed"
+                                src={cafeInfo.mapsEmbed}
                                 className="h-full w-full border-0"
                                 loading="lazy"
                                 referrerPolicy="no-referrer-when-downgrade"
@@ -338,7 +338,7 @@ function AboutPage() {
 
                     <Reveal direction="left">
 
-                        <div className="relative pb-12 pr-10 md:pb-16 md:pr-16">
+                        <div className="relative pb-12 pr-8 md:pb-16 md:pr-16">
 
                             <div className="about-image group aspect-[4/4.3] overflow-hidden bg-[#e4dfd3]">
 
@@ -406,7 +406,7 @@ function AboutPage() {
                         </p>
 
                         <div className="mt-8">
-                            <ActionLink to="/menu">
+                            <ActionLink to="/#menu">
                                 Menümüzü Keşfedin
                             </ActionLink>
                         </div>
@@ -507,7 +507,7 @@ function AboutPage() {
 
                         {/* Reservation content */}
 
-                        <div className="relative flex flex-col justify-center overflow-hidden px-8 py-12 text-[#f7f5ef] md:px-12 lg:px-16">
+                        <div className="relative flex flex-col justify-center overflow-hidden px-6 py-10 text-[#f7f5ef] sm:px-8 sm:py-12 md:px-12 lg:px-16">
 
                             <span
                                 aria-hidden="true"
@@ -535,7 +535,7 @@ function AboutPage() {
                             <div className="relative mt-8">
 
                                 <ActionLink
-                                    to="/reservation"
+                                    to="/rezervasyon"
                                     light
                                 >
                                     Masanızı Ayırtın

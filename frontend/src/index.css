@@ -1,1 +1,58 @@
 @import "tailwindcss";
+
+:root {
+  /* Navbar yüksekliği — Navbar.jsx çalışırken günceller */
+  --header-h: 88px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Sabit navbar'ın altında kalmasın diye hash ile gidilen bölümler */
+[id] {
+  scroll-margin-top: var(--header-h);
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+/* Mobil menü açıkken arka sayfa kaymasın */
+body.menu-open {
+  overflow: hidden;
+}
+
+/* =========================
+   SAYFA GEÇİŞİ
+========================= */
+
+.page-enter {
+  /* "backwards": animasyon bitince transform kalmaz,
+     böylece sticky / fixed öğeler bozulmaz */
+  animation: pageEnter 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+}
